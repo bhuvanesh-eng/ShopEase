@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            float: right;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 280px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 90px;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .total {
+            color: green;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 15px;
+        }
+
+        .item {
+            border-bottom: 1px solid #eee;
+            padding: 12px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>ShopEase</strong>
+    <a href="{% url 'cart' %}">Back to Cart</a>
+</nav>
+
+<div class="container">
+
+    <div class="box">
+        <h2>Delivery Details</h2>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Full Name</label>
+            <input type="text" name="full_name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" required>
+
+            <label>Delivery Address</label>
+            <textarea name="address" required></textarea>
+
+            <label>City</label>
+            <input type="text" name="city" required>
+
+            <label>Postal Code</label>
+            <input type="text" name="postal_code" required>
+            <label>Payment Method</label>
+
+<select name="payment_method" required>
+    <option value="COD">Cash on Delivery</option>
+    <option value="ONLINE">Online Payment</option>
+</select>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <div class="box">
+        <h2>Order Summary</h2>
+
+        {% for item in cart_items %}
+            <div class="item">
+                <strong>{{ item.product.name }}</strong>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>₹{{ item.total_price }}</p>
+            </div>
+        {% endfor %}
+
+        <p class="total">Total: ₹{{ total_price }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>

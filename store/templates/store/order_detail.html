@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        nav a {
+            color: white;
+            float: right;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total {
+            color: green;
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>ShopEase</strong>
+    <a href="{% url 'my_orders' %}">Back to My Orders</a>
+</nav>
+
+<div class="container">
+
+    <h1>Order Details</h1>
+
+    <div class="box">
+        <h2>Order #{{ order.id }}</h2>
+
+        <p><strong>Date:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+        <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+        <p><strong>Email:</strong> {{ order.email }}</p>
+        <p><strong>Payment Method:</strong>
+    {% if order.payment_method == 'COD' %}
+        Cash on Delivery
+    {% else %}
+        Online Payment
+    {% endif %}
+</p>
+
+        <p><strong>Address:</strong>
+            {{ order.address }}, {{ order.city }} - {{ order.postal_code }}
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Purchased Products</h2>
+
+        {% for item in order.items.all %}
+            <div class="item">
+                <h3>{{ item.product.name }}</h3>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Price: ₹{{ item.price }}</p>
+                <p>Subtotal: ₹{{ item.price|floatformat:2 }} × {{ item.quantity }}</p>
+            </div>
+        {% endfor %}
+
+        <p class="total">Total: ₹{{ order.total_amount }}</p>
+    </div>
+
+</div>
+
+</body>
+</html>

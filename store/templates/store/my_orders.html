@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            color: #333;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 8%;
+        }
+
+        nav a {
+            color: white;
+            float: right;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .order {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .total {
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <strong>ShopEase</strong>
+    <a href="{% url 'home' %}">Home</a>
+</nav>
+
+<div class="container">
+
+    <h1>My Orders</h1>
+
+    {% for order in orders %}
+        <div class="order">
+            <h3>Order #{{ order.id }}</h3>
+            <a href="{% url 'order_detail' order.id %}">
+    <button style="background:#222; color:white; padding:10px 20px; border:0; border-radius:5px; cursor:pointer;">
+        View Details
+    </button>
+</a>
+
+            <p><strong>Date:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+            <p><strong>Delivery Address:</strong>
+                {{ order.address }}, {{ order.city }} - {{ order.postal_code }}
+            </p>
+
+            <p class="total">
+                Total: ₹{{ order.total_amount }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {% if order.is_completed %}
+                    Completed
+                {% else %}
+                    Processing
+                {% endif %}
+            </p>
+        </div>
+    {% empty %}
+        <div class="empty">
+            <h3>No orders yet!</h3>
+            <p>Your orders will appear here.</p>
+            <a href="{% url 'home' %}">Start Shopping</a>
+        </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

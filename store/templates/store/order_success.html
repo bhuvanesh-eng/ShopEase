@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 45px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 550px;
+            width: 85%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            color: green;
+        }
+
+        h1 {
+            color: #198754;
+        }
+
+        .order-info {
+            background: #f4f6f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .order-info p {
+            margin: 12px 0;
+        }
+
+        .button {
+            display: inline-block;
+            background: #222;
+            color: white;
+            padding: 13px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .button:hover {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="success-icon">✓</div>
+
+    <h1>Order Placed Successfully!</h1>
+
+    <p>Thank you for shopping with ShopEase.</p>
+
+    <div class="order-info">
+
+        <p><strong>Order ID:</strong> #{{ order.id }}</p>
+
+        <p><strong>Customer:</strong> {{ order.full_name }}</p>
+
+        <p><strong>Email:</strong> {{ order.email }}</p>
+
+        <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+        <p><strong>Payment Method:</strong>
+    {% if order.payment_method == 'COD' %}
+        Cash on Delivery
+    {% else %}
+        Online Payment
+    {% endif %}
+</p>
+        <p>
+    <strong>Payment Status:</strong>
+    {{ order.payment_status }}
+</p>
+
+        <p><strong>Delivery Address:</strong>
+            {{ order.address }}, {{ order.city }} - {{ order.postal_code }}
+        </p>
+
+    </div>
+
+    <a href="{% url 'home' %}" class="button">
+        Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

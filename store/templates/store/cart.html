@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            padding: 30px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        button {
+            background: #222;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .quantity-form button {
+            background: #007bff;
+            font-size: 18px;
+        }
+
+        .quantity {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Shopping Cart 🛒</h1>
+
+{% for item in cart_items %}
+
+<div class="cart-item">
+
+    <h3>{{ item.product.name }}</h3>
+
+    <p>Price: ₹{{ item.product.price }}</p>
+
+    <form method="POST"
+          action="{% url 'update_cart' item.product.id %}"
+          class="quantity-form">
+
+        {% csrf_token %}
+
+        <button type="submit"
+                name="quantity"
+                value="{{ item.quantity|add:'-1' }}">
+            −
+        </button>
+
+        <span class="quantity">
+            {{ item.quantity }}
+        </span>
+
+        <button type="submit"
+                name="quantity"
+                value="{{ item.quantity|add:'1' }}">
+            +
+        </button>
+
+    </form>
+
+    <p>Subtotal: ₹{{ item.total_price }}</p>
+
+    <a href="{% url 'remove_from_cart' item.product.id %}">
+        <button class="remove-btn">Remove</button>
+    </a>
+
+</div>
+
+{% empty %}
+
+<h3>Your cart is empty!</h3>
+
+{% endfor %}
+
+<h2>Grand Total: ₹{{ total_price }}</h2>
+
+<a href="/">Continue Shopping</a>
+
+{% if cart_items %}
+    <br><br>
+    <a href="{% url 'checkout' %}">
+        <button style="background: green; padding: 14px 25px;">
+            Proceed to Checkout
+        </button>
+    </a>
+{% endif %}
+
+</body>
+</html>

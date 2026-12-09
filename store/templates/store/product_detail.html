@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} | ShopEase</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        nav {
+            background: #222;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: #fff;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .breadcrumb {
+            padding: 25px 8%;
+        }
+
+        .breadcrumb a {
+            color: #555;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 10px auto 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .image-section {
+            flex: 1;
+            min-width: 280px;
+            text-align: center;
+        }
+
+        .image-section img {
+            width: 100%;
+            max-width: 400px;
+            height: 350px;
+            object-fit: contain;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .details h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: #198754;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin-bottom: 12px;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .unavailable {
+            color: red;
+            font-weight: bold;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .add-button {
+            background: #222;
+            color: white;
+        }
+
+        .add-button:hover {
+            background: #444;
+        }
+
+        .back-button {
+            background: #e5e5e5;
+            color: #222;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+            margin-left: 10px;
+            display: inline-block;
+        }
+
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .details h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>ShopEase</h2>
+    <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'cart' %}">Cart</a>
+    </div>
+</nav>
+
+<div class="breadcrumb">
+    <a href="{% url 'home' %}">Home</a> / {{ product.name }}
+</div>
+
+<div class="container">
+
+    <div class="image-section">
+        {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 alt="{{ product.name }}"
+                 onerror="this.src='https://placehold.co/400x350?text=Product+Image'">
+        {% endif %}
+    </div>
+
+    <div class="details">
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="description">
+            {{ product.description }}
+        </p>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <p class="info">
+            <strong>Category:</strong> {{ product.category }}
+        </p>
+
+        <p class="info">
+            <strong>Available Stock:</strong> {{ product.stock }}
+        </p>
+
+        {% if product.stock > 0 %}
+            <p class="available">✓ In Stock</p>
+        {% else %}
+            <p class="unavailable">✗ Out of Stock</p>
+        {% endif %}
+
+        <div class="buttons">
+
+            {% if product.stock > 0 %}
+                <a href="{% url 'add_to_cart' product.id %}">
+                    <button class="add-button">Add to Cart</button>
+                </a>
+            {% else %}
+                <button class="add-button" disabled>Out of Stock</button>
+            {% endif %}
+
+            <a href="{% url 'home' %}" class="back-button">
+                Back to Products
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

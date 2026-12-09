@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+        }
+
+        .amount {
+            color: green;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .success {
+            background: #198754;
+        }
+
+        .failed {
+            background: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-box">
+
+    <h2>ShopEase Payment 💳</h2>
+
+    <p>Order ID: #{{ order.id }}</p>
+
+    <p class="amount">₹{{ order.total_amount }}</p>
+
+    <p>Select a payment result to simulate:</p>
+
+    <form method="POST" action="{% url 'process_payment' order.id %}">
+        {% csrf_token %}
+
+        <button class="success" type="submit"
+                name="payment_result" value="success">
+            Simulate Successful Payment
+        </button>
+
+        <button class="failed" type="submit"
+                name="payment_result" value="failed">
+            Simulate Failed Payment
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>
