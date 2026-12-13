@@ -87,14 +87,17 @@
     <div class="box">
         <h2>Purchased Products</h2>
 
-        {% for item in order.items.all %}
-            <div class="item">
-                <h3>{{ item.product.name }}</h3>
-                <p>Quantity: {{ item.quantity }}</p>
-                <p>Price: ₹{{ item.price }}</p>
-                <p>Subtotal: ₹{{ item.price|floatformat:2 }} × {{ item.quantity }}</p>
-            </div>
-        {% endfor %}
+        {% for item in order_items %}
+    <div class="item">
+        <h3>{{ item.product.name }}</h3>
+
+        <p>Quantity: {{ item.quantity }}</p>
+
+        <p>Price: ₹{{ item.price|floatformat:2 }}</p>
+
+        <p>Subtotal: ₹{{ item.subtotal|floatformat:2 }}</p>
+    </div>
+{% endfor %}
 
         <p class="total">Total: ₹{{ order.total_amount }}</p>
     </div>

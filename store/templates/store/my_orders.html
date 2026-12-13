@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -50,6 +51,33 @@
             text-align: center;
             border-radius: 10px;
         }
+
+        .button {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .view-button {
+            background: #222;
+        }
+
+        .cancel-button {
+            background: #dc3545;
+        }
+
+        .cancel-button:hover {
+            background: #bb2d3b;
+        }
+
+        .view-button:hover {
+            background: #444;
+        }
     </style>
 </head>
 
@@ -65,19 +93,28 @@
     <h1>My Orders</h1>
 
     {% for order in orders %}
+
         <div class="order">
+
             <h3>Order #{{ order.id }}</h3>
-            <a href="{% url 'order_detail' order.id %}">
-    <button style="background:#222; color:white; padding:10px 20px; border:0; border-radius:5px; cursor:pointer;">
-        View Details
-    </button>
-</a>
 
-            <p><strong>Date:</strong> {{ order.created_at|date:"d M Y, h:i A" }}</p>
+            <a href="{% url 'order_detail' order.id %}"
+               class="button view-button">
+                View Details
+            </a>
 
-            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+            <p>
+                <strong>Date:</strong>
+                {{ order.created_at|date:"d M Y, h:i A" }}
+            </p>
 
-            <p><strong>Delivery Address:</strong>
+            <p>
+                <strong>Customer:</strong>
+                {{ order.full_name }}
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong>
                 {{ order.address }}, {{ order.city }} - {{ order.postal_code }}
             </p>
 
@@ -86,23 +123,45 @@
             </p>
 
             <p>
-                <strong>Status:</strong>
-                {% if order.is_completed %}
-                    Completed
-                {% else %}
-                    Processing
-                {% endif %}
+                <strong>Order Status:</strong>
+                {{ order.status }}
             </p>
+
+            <p>
+                <strong>Payment Status:</strong>
+                {{ order.payment_status }}
+            </p>
+
+            {% if order.status == 'Processing' and order.payment_method == 'COD' and order.payment_status == 'Pending' %}
+
+                <form method="POST"
+                      action="{% url 'cancel_order' order.id %}"
+                      onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="button cancel-button">
+                        Cancel Order
+                    </button>
+
+                </form>
+
+            {% endif %}
+
         </div>
+
     {% empty %}
+
         <div class="empty">
             <h3>No orders yet!</h3>
             <p>Your orders will appear here.</p>
             <a href="{% url 'home' %}">Start Shopping</a>
         </div>
+
     {% endfor %}
 
 </div>
 
 </body>
 </html>
+```
