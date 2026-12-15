@@ -1,6 +1,6 @@
 import os
 
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 
 
@@ -19,15 +19,14 @@ class Command(BaseCommand):
 
         User = get_user_model()
 
-        user = User.objects.filter(username=old_username).first() if old_username else None
+        # Prefer the requested username if it already exists.
+        user = User.objects.filter(username=username).first()
 
-        if not user:
-            user = User.objects.filter(username=username).first()
+        # Otherwise, find the old account to rename.
+        if not user and old_username:
+            user = User.objects.filter(username=old_username).first()
 
         if user:
-            if User.objects.filter(username=username).exclude(pk=user.pk).exists():
-                raise CommandError("The new username is already taken.")
-
             user.username = username
             user.email = email
             user.is_staff = True
@@ -35,11 +34,16 @@ class Command(BaseCommand):
             user.set_password(password)
             user.save()
 
-            self.stdout.write(self.style.SUCCESS("Admin account updated!"))
+            self.stdout.write(
+                self.style.SUCCESS("ShopEase admin account updated!")
+            )
         else:
             User.objects.create_superuser(
                 username=username,
                 email=email,
                 password=password,
             )
-            self.stdout.write(self.style.SUCCESS("Admin account created!"))
+
+            self.stdout.write(
+                self.style.SUCCESS("ShopEase admin account created!")
+            )
