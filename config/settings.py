@@ -47,6 +47,10 @@ ALLOWED_HOSTS = os.environ.get(
     'ALLOWED_HOSTS',
     '127.0.0.1,localhost'
 ).split(',')
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://shopease-ngtr.onrender.com'
+]
 # Application definition
 
 INSTALLED_APPS = [
